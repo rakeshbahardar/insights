@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://rlghnramnokuxildvhtz.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Portfolio insights — Rakesh Bahardar</title>
+<style>
+:root{--bg:#0e0f11;--card:#17191c;--line:#262a2f;--ink:#f1efea;--mute:#8d9299;--acc:#d2714a;--acc2:#e9a27f;--up:#5fbf8a;--down:#e0736b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#0e0f11ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0}
+.brand{font-weight:700;letter-spacing:-.01em}.brand i{display:inline-block;width:9px;height:9px;background:var(--acc);margin-right:9px}
+.sp{flex:1}
+.pills{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.pills button{all:unset;cursor:pointer;padding:6px 14px;border-radius:99px;font-size:13px;color:var(--mute)}
+.pills button[aria-pressed=true]{background:var(--ink);color:#111}
+.lnk{font-size:13px;color:var(--mute);text-decoration:none;cursor:pointer;background:none;border:0;padding:0}.lnk:hover{color:var(--ink)}
+main{padding:34px 0 60px}
+h1{font-size:26px;letter-spacing:-.02em;margin-bottom:2px}.sub{color:var(--mute);font-size:14px;margin-bottom:22px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(3,1fr);margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.k .l{color:var(--mute);font-size:12.5px;letter-spacing:.02em}
+.k .v{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.d{font-size:12.5px;margin-top:2px;color:var(--mute)}.d.up{color:var(--up)}.d.down{color:var(--down)}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.hl{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:14px}
+.hl .card{background:linear-gradient(160deg,#1d1a18,#17191c);border-color:#33291f}
+.hl .t{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--acc2)}
+.hl .n{font-size:18px;font-weight:650;margin:6px 0 2px;overflow-wrap:anywhere}.hl .s{color:var(--mute);font-size:13px}
+h2{font-size:15px;font-weight:650;margin-bottom:2px}.note{color:var(--mute);font-size:12.5px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.row:first-of-type{border-top:0}
+.row .nm{overflow-wrap:anywhere}.row .bar{grid-column:1/-1;order:3}
+.bar{height:8px;border-radius:99px;background:#22262b;overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px}
+.row .vl{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:64px;text-align:right}
+.empty{color:var(--mute);font-size:13.5px;padding:10px 0}
+svg text{fill:var(--mute);font-size:10px}
+.feed .f{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;flex-wrap:wrap}.feed .f:first-child{border-top:0}
+.feed .when{color:var(--mute);width:84px;flex:none}.feed .tag{background:#22262b;border-radius:99px;padding:1px 9px;font-size:12px;color:var(--mute)}
+.login{max-width:400px;margin:12vh auto;text-align:center}
+.login h1{margin-bottom:6px}.login p{color:var(--mute);margin-bottom:18px;font-size:14px}
+input{width:100%;background:#0e0f11;border:1px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:12px;font:inherit;margin-bottom:10px}
+.btn{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;background:var(--ink);color:#111;padding:12px;border-radius:12px;font-weight:600}
+.btn:disabled{opacity:.5}
+.msg{margin-top:14px;font-size:13.5px;color:var(--mute);min-height:20px}.msg.err{color:var(--down)}
+.demo{background:#2a1f16;border:1px solid #4a3523;color:var(--acc2);padding:8px 14px;border-radius:12px;font-size:13px;margin-bottom:16px}
+[hidden]{display:none!important}
+@media(max-width:560px){.k .v{font-size:26px}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<section id="login" class="login wrap" hidden>
+  <h1>Portfolio insights</h1>
+  <p>Private. Enter your email and I’ll send a sign-in link.</p>
+  <form id="lf"><input id="em" type="email" placeholder="you@example.com" autocomplete="email" required><button class="btn" id="lb" type="submit">Email me a sign-in link</button></form>
+  <div class="msg" id="lm" role="status"></div>
+  <p style="margin-top:26px"><button class="lnk" id="demoBtn" type="button">See it with sample data</button></p>
+</section>
+
+<div id="app" hidden>
+<header><div class="wrap hb">
+  <div class="brand"><i></i>Portfolio insights</div><div class="sp"></div>
+  <div class="pills" role="group" aria-label="Time range"><button data-d="7" aria-pressed="false">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="90" aria-pressed="false">90 days</button></div>
+  <a class="lnk" href="https://rakeshbahardar.github.io/portfolio/" target="_blank" rel="noopener">Open portfolio ↗</a>
+  <button class="lnk" id="out">Sign out</button>
+</div></header>
+<main class="wrap">
+  <h1 id="ttl">Last 30 days</h1><div class="sub" id="sub"></div>
+  <div class="demo" id="demoBar" hidden>Showing made-up sample data so you can see the layout. <button class="lnk" id="demoOff" style="color:inherit;text-decoration:underline">Back</button></div>
+  <div class="grid hl" id="hl"></div>
+  <div class="grid kpis" id="kpis"></div>
+  <div class="card" style="margin-bottom:14px"><h2>Visitors per day</h2><div class="note">People who opened the portfolio, one count per device per day.</div><div id="trend"></div></div>
+  <div class="grid two">
+    <div class="card"><h2>Projects people open</h2><div class="note">Ranked by total time spent inside the project window.</div><div id="projects"></div></div>
+    <div class="card"><h2>Where attention goes on the page</h2><div class="note">Time spent in each part of the page, and how many visits reached it.</div><div id="sections"></div></div>
+    <div class="card"><h2>Instagram reels &amp; photo galleries</h2><div class="note">What was opened and for how long.</div><div id="reels"></div></div>
+    <div class="card"><h2>Most clicked</h2><div class="note">Buttons and links, with the part of the page they sit in.</div><div id="clicks"></div></div>
+    <div class="card"><h2>Where visitors come from</h2><div class="note">The site or app they arrived from.</div><div id="sources"></div></div>
+    <div class="card"><h2>Audience</h2><div class="note">Country is estimated from the visitor’s time zone.</div><div id="aud"></div></div>
+  </div>
+  <div class="card feed" style="margin-top:14px"><h2>Recent visits</h2><div class="note">Anonymous. No names, no IP addresses.</div><div id="recent"></div></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
